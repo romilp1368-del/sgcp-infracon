@@ -6,11 +6,11 @@ if(LIVE&&location.hash==='#locations')location.replace('locations.html');   // t
 if(LIVE){const nav=performance.getEntriesByType('navigation')[0], here=document.currentScript.src, own=document.documentElement.dataset.v;
   if(own&&!nav?.transferSize)fetch(new URL('v.txt',here),{cache:'no-store'}).then(r=>r.ok?r.text():own).then(v=>{const k='fresh'+location.pathname; v=v.trim(); if(v&&v!==own&&sessionStorage.getItem(k)!==v){sessionStorage.setItem(k,v);location.reload()}}).catch(()=>{})}
 
-/* ---------- white unless the visitor picks dark; the choice is remembered on this device ---------- */
+/* ---------- off-white unless the visitor picks dark; the choice is remembered on this device ---------- */
 const page=document.documentElement, isDark=()=>page.dataset.mode==='dark', saved=()=>{try{return localStorage.getItem('theme')==='dark'}catch{return isDark()}};
 function mode(d){
   if(d)page.dataset.mode='dark'; else delete page.dataset.mode;
-  const set=(n,v)=>{const m=document.querySelector(`meta[name=${n}]`); if(m)m.content=v}; set('color-scheme',d?'dark':'only light'); set('theme-color',d?'#060606':'#ffffff');
+  const set=(n,v)=>{const m=document.querySelector(`meta[name=${n}]`); if(m)m.content=v}; set('color-scheme',d?'dark':'only light'); set('theme-color',d?'#060606':'#f4f1ea');
   for(const b of document.querySelectorAll('.mode')){b.title=d?b.dataset.light:b.dataset.dark; b.setAttribute('aria-label',b.title)}
   for(const v of views){v.ink(); v.draw()}
 }
