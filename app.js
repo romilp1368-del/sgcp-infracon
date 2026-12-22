@@ -18,6 +18,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mode'))return; cons
   if(!document.startViewTransition||calm)return mode(d); page.classList.add('swap'); const v=document.startViewTransition(()=>mode(d)); v.ready.catch(()=>{}); v.finished.finally(()=>page.classList.remove('swap'))});
 addEventListener('pageshow',e=>{if(e.persisted&&saved()!==isDark())mode(saved())});   // the Back button can bring an old page back as it was
 
+/* ---------- a certificate stops showing the day after it runs out (Indian date), and what takes its place starts ---------- */
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+for(const e of document.querySelectorAll('[data-until],[data-from]'))if(e.dataset.until?today>e.dataset.until:false)e.remove();else if(e.dataset.from&&today>=e.dataset.from)e.hidden=false;
+
 /* ---------- one of these runs for each language on the page ---------- */
 function setup(root){
 const gu=root.dataset.l==='gu', x=gu?'-gu':'', $=i=>document.getElementById(i+x), T=DATA.T[root.dataset.l], say=(k,o={})=>T[k].replace(/\{(\w+)\}/g,(_,n)=>o[n]);
