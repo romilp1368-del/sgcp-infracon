@@ -154,3 +154,4 @@ footer .g{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-betwee
 .L:lang(gu) h1{line-height:1.14;font-size:clamp(42px,5.2vw,78px)}.L:lang(gu) h2{line-height:1.18}.L:lang(gu) .hero h1{font-size:clamp(42px,min(5.4vw,9.4vh),80px);max-width:11ch}
 .L:lang(gu) .prod h1{font-size:clamp(40px,4.4vw,64px)}.L:lang(gu) :is(.say,blockquote){line-height:1.36}.L:lang(gu) .brand{font-size:29px}.L:lang(gu) .brand small{margin-top:1px;font-size:14px}.L:lang(gu) .lead{line-height:1.65}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+.staff{margin-top:20px;font-size:15px}.staff a{display:inline-block;padding:10px 0;text-underline-offset:4px;text-decoration-color:var(--edge)}
