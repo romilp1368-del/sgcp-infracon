@@ -135,12 +135,10 @@ details .note{font-size:15px;margin-top:16px;max-width:76ch;line-height:1.5;padd
 .cats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;color:var(--soft)}.cats a{color:var(--deep)}
 
 /* locations: numbered list beside a map drawn from OpenStreetMap roads */
-.locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"h m" "l m";grid-template-rows:auto 1fr;gap:clamp(28px,3.2vw,48px) clamp(32px,6vw,104px)}
-.locs>div:first-child{grid-area:h}.sites{grid-area:l;margin:0;padding:0;list-style:none}.locs figure{grid-area:m}
-.locs h2+p{margin-top:16px;color:var(--onsoft)}
-.sites li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--grid)}.sites li:last-child{border-bottom:1px solid var(--grid)}
-.sites h3{margin:0 0 8px;font:400 clamp(22px,1.9vw,28px)/1.25 var(--serif);letter-spacing:-.012em}
-.sites p{color:var(--onsoft)}.sites .map{text-decoration-color:var(--edge)}.sites .map:hover{color:var(--onband)}.sites .tip{margin-top:8px;color:var(--onband)}.sites .more{display:inline-block;margin-top:14px}
+.locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,104px);align-items:start}
+.sites{margin:0;padding:0;list-style:none}.sites li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid var(--line)}.sites li:last-child{border-bottom:1px solid var(--line)}
+.sites h2{margin:0 0 8px;font-size:clamp(23px,2vw,30px);line-height:1.2;letter-spacing:-.012em}
+.sites p{color:var(--soft)}.sites .map:hover{color:var(--ink)}.sites .tip{margin-top:8px;color:var(--ink)}.sites .more{display:inline-block;margin-top:14px}
 .num,.pin b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);font:650 16px/1 var(--sans);font-variant-numeric:lining-nums;transition:background .3s var(--ease),transform .3s var(--ease)}
 .chart{position:relative;aspect-ratio:4/5;overflow:hidden;background:#141617}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}.chart path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -156,9 +154,9 @@ details .note{font-size:15px;margin-top:16px;max-width:76ch;line-height:1.5;padd
 .pin i{position:absolute;left:-1px;bottom:0;width:2px;height:44px;background:var(--gold);transform-origin:50% 100%;transform:rotate(calc(var(--lean)*32deg))}
 .pin b{position:absolute;left:calc(var(--lean)*23px - 17px);top:calc(-61px + var(--up)*7px)}
 .pin:hover b,.locs:has(.sites li:nth-child(1):is(:hover,:focus-within)) .p1 b,.locs:has(.sites li:nth-child(2):is(:hover,:focus-within)) .p2 b,.locs:has(.sites li:nth-child(3):is(:hover,:focus-within)) .p3 b{background:#fff;transform:scale(1.16)}
-.locs:has(.p1:hover) li:nth-child(1) .num,.locs:has(.p2:hover) li:nth-child(2) .num,.locs:has(.p3:hover) li:nth-child(3) .num{background:#fff}
-.locs figcaption{margin-top:12px;font-size:14px;color:var(--onsoft)}.locs figcaption a{text-decoration-color:var(--edge)}
-@media(max-width:900px){.locs{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "m" "l";grid-template-rows:none}.town.up{display:none}.town{font-size:13.5px}}
+.locs:has(.p1:hover) li:nth-child(1) .num,.locs:has(.p2:hover) li:nth-child(2) .num,.locs:has(.p3:hover) li:nth-child(3) .num{background:var(--deep);color:#fff}
+.locs figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.locs{grid-template-columns:minmax(0,1fr)}.locs figure{order:-1}.town.up{display:none}.town{font-size:13.5px}}
 
 /* price form */
 form{background:var(--stone);padding:clamp(20px,3.2vw,46px);display:grid;gap:18px}form label{display:grid;gap:6px;font-weight:500}
@@ -176,7 +174,7 @@ footer .g{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-betwee
 @media(max-width:1000px){.dock{position:fixed;inset:auto 0 0;z-index:19;display:grid;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom)}.dock a{text-align:center;padding:16px 6px;font-weight:550;text-decoration:none}.dock a:last-child{background:var(--deep);color:#fff}footer{padding-bottom:100px}}
 
 /* Gujarati letters are taller, so lines need more room and no squeezed spacing */
-.L:lang(gu) :is(h1,h2,.say,blockquote,.brand,summary,.cards b,.cert dt,.calc b,.spec dd,.names li,.sites h3){letter-spacing:0}
+.L:lang(gu) :is(h1,h2,.say,blockquote,.brand,summary,.cards b,.cert dt,.calc b,.spec dd,.names li){letter-spacing:0}
 .L:lang(gu) h1{line-height:1.14;font-size:clamp(42px,5.2vw,78px)}.L:lang(gu) h2{line-height:1.18}.L:lang(gu) .hero h1{font-size:clamp(42px,min(5.4vw,9.4vh),80px);max-width:11ch}
 .L:lang(gu) .prod h1{font-size:clamp(40px,4.4vw,64px)}.L:lang(gu) :is(.say,blockquote){line-height:1.36}.L:lang(gu) .brand{font-size:29px}.L:lang(gu) .brand small{margin-top:1px;font-size:14px}.L:lang(gu) .lead{line-height:1.65}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
