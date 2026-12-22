@@ -1,17 +1,18 @@
 /* Shree Gayatri. White and dark blue, with gold only on thin lines, map pins and the logo.
-   White is what everyone sees first. In dark mode the white turns black and the dark blue stays: <html data-mode="dark">. */
+   White is what everyone sees first. In dark mode everything turns black, with no blue areas: <html data-mode="dark">. */
 @font-face{font-family:"Source Serif";src:url(font/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Hanken;src:url(font/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Rasa;src:url(font/rasa-gujarati.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+25CC}
 @font-face{font-family:Hind;src:url(font/hind-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+25CC}
 @font-face{font-family:Hind;src:url(font/hind-600.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+25CC}
 :root{color-scheme:only light;--serif:"Source Serif",Rasa,Georgia,serif;--sans:Hanken,Hind,"Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--bar:80px;--gap:clamp(88px,12vw,184px);
- --navy:#131a21;--bg:#fff;--raise:#f4f3f0;--studio:linear-gradient(180deg,#f1f0ed,#e6e4e0);--hold:#dcd9d2;--band:#151d25;--foot:#0e141a;--field:#fff;--fline:#8d8f8e;--hint:#74787a;--err:#ab2314;--grid:#33404b;--edge:#75808b}
-:root[data-mode=dark]{color-scheme:dark;--bg:#070708;--raise:#121314;--studio:linear-gradient(180deg,#131415,#1c1d1e);--hold:#1c1d1e;--band:#0f1822;--foot:#0a1017;--field:#070708;--fline:#6e7174;--hint:#909396;--err:#ffa394}
+ --navy:#131a21;--bg:#fff;--raise:#f4f3f0;--studio:linear-gradient(180deg,#f1f0ed,#e6e4e0);--hold:#dcd9d2;--band:#151d25;--foot:#0e141a;--field:#fff;--fline:#8d8f8e;--hint:#74787a;--err:#ab2314;--grid:#33404b;--edge:#75808b;--river:#24404f;--minor:#26323c;--major:#3b4955;--ours:#9aa5af}
+:root[data-mode=dark]{color-scheme:dark;--bg:#060606;--raise:#121212;--studio:linear-gradient(180deg,#141414,#1c1c1c);--hold:#1c1c1c;--band:#0f0f0f;--foot:#0b0b0b;--grid:#2a2a2a;--edge:#7e7e7e;--river:#23292c;--minor:#222;--major:#383838;--ours:#a8a8a8;--field:#060606;--fline:#707070;--hint:#929292;--err:#ffa394}
 /* words, lines and buttons on white, then the same on dark blue and on black */
 :root,form{--ink:#1a2027;--strong:#131a21;--soft:#58616a;--line:#dcdad5;--gold:#b08d4a;--btn:#131a21;--btnt:#fff;--btnh:#2c3742}
 .deep,.hd,.hero,.chart,footer,.open,:root[data-mode=dark],:root[data-mode=dark] form{--ink:#e9eaeb;--strong:#fff;--soft:#b8bec4;--line:#33404b;--gold:#c4a567;--btn:#fff;--btnt:#131a21;--btnh:#dcdfe2}
-:root[data-mode=dark],:root[data-mode=dark] form{--soft:#b5b7b9;--line:#2c2e30}
+:root[data-mode=dark],:root[data-mode=dark] :is(form,.deep,.hd,.hero,.chart,footer,.open){--ink:#ebebeb;--soft:#b6b6b6;--line:#2d2d2d}
+:root[data-mode=dark] .hd{background:var(--bg)}
 .deep,.hd,.hero,footer{color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--bar)}
@@ -181,7 +182,7 @@ details .note{font-size:15px;margin-top:16px;max-width:76ch;line-height:1.5;padd
 .num,.pin b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font:650 16px/1 var(--sans);font-variant-numeric:lining-nums;transition:background .3s var(--ease),transform .3s var(--ease)}
 .chart{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--band)}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}.chart path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.river{stroke:#24404f;stroke-width:7}.minor{stroke:#26323c;stroke-width:1.2}.major{stroke:#3b4955;stroke-width:1.8}.ours{stroke:#9aa5af;stroke-width:2.4}
+.river{stroke:var(--river);stroke-width:7}.minor{stroke:var(--minor);stroke-width:1.2}.major{stroke:var(--major);stroke-width:1.8}.ours{stroke:var(--ours);stroke-width:2.4}
 .town{position:absolute;font-size:14.5px;line-height:1;white-space:nowrap;color:#a9b1b8;text-shadow:0 0 5px var(--band),0 0 5px var(--band),0 0 5px var(--band);transform:translate(12px,-50%)}
 .town::before{content:"";position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#a9b1b8}
 .town.left{transform:translate(calc(-100% - 12px),-50%)}.town.left::before{left:auto;right:-15px}
