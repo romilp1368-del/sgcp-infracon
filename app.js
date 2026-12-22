@@ -10,7 +10,7 @@ const bar=$('top'), menu=on=>{bar.classList.toggle('open',on);$('burger').setAtt
 $('burger').onclick=()=>menu(!bar.classList.contains('open')); addEventListener('keydown',e=>e.key==='Escape'&&bar.classList.contains('open')&&menu(false));
 const view={root,gu,menu,draw(){},pick(){}}; views.push(view);
 
-/* price request: writes the message, the visitor presses send */
+/* quote request: writes the message, the visitor presses send */
 if($('f')){
   const F=[['name','n'],['product','pr'],['size','sz'],['place','lo']], v=i=>i==='pr'?($('pr').value?$('pr').selectedOptions[0].text:''):$(i).value.trim();
   const put=view.put=(i,val)=>{$(i).value=val;$(i).dispatchEvent(new Event('input',{bubbles:true}))};
@@ -30,16 +30,16 @@ const heavy=kg=>kg>=1000?say('t',{x:kg>=1e5?num(Math.round(kg/1000)):kg>=1e4?f(k
 let now=1200,wall=120,raf=0;
 function worker(x,g,s){const p=(a,b)=>f(x+a*s)+' '+f(g-b*s);return `<g fill="${TX}"><path d="M${p(-150,0)}L${p(-128,830)}L${p(128,830)}L${p(150,0)}L${p(48,0)}L${p(0,640)}L${p(-48,0)}Z"/><path d="M${p(-222,800)}L${p(-196,1320)}Q${p(-186,1425)} ${p(-88,1435)}L${p(88,1435)}Q${p(186,1425)} ${p(196,1320)}L${p(222,800)}L${p(146,790)}L${p(128,1180)}L${p(128,790)}L${p(-128,790)}L${p(-128,1180)}L${p(-146,790)}Z"/><circle cx="${f(x)}" cy="${f(g-1540*s)}" r="${f(102*s)}"/></g><path d="M${p(-152,1572)}L${p(152,1572)}L${p(120,1598)}A${f(120*s)} ${f(108*s)} 0 0 0 ${p(-120,1598)}Z" fill="${Y}"/>`}
 function draw(){
-  const W=rig.clientWidth; if(!W)return; const small=W<560, s=Math.min(.182,(W-(small?70:150))/3560), g=Math.round(2560*s+14), H=g+22, X0=small?46:64, X1=W-1;
+  const W=rig.clientWidth; if(!W)return; const small=W<560, s=Math.min(.182,(W-(small?70:150))/3790), g=Math.round(2760*s+14), H=g+22, X0=small?46:64, X1=W-1;
   const od=now+2*wall, r=od/2*s, ri=now/2*s, mx=X0+(small?40:66)+96*s, ex0=Math.min(r*.62+26,150), room0=mx+260*s+16, cx=Math.max(room0+r,(room0+X1-ex0)/2+(small?0:10)), cy=g-r, topY=g-od*s, ex=Math.max(10,Math.min(ex0,X1-cx-r-3)), ey=-ex*.06;
   let marks='',grid='';
-  for(let m=0;m<=25;m++){const y=f(g-m*100*s), big=m%5===0; if(big){grid+=`<path d="M${X0} ${y}H${X1}" stroke="${GR}"/>`; marks+=`<text x="${X0-14}" y="${y+5}" text-anchor="end" fill="${TX}" font-size="${small?13:15}">${m/10}${small?'':T.m}</text>`} marks+=`<path d="M${X0-(big?10:5)} ${y}H${X0}" stroke="${LN}" stroke-width="${big?1.6:1}"/>`}
+  for(let m=0;m<=27;m++){const y=f(g-m*100*s), big=m%5===0; if(big){grid+=`<path d="M${X0} ${y}H${X1}" stroke="${GR}"/>`; marks+=`<text x="${X0-14}" y="${y+5}" text-anchor="end" fill="${TX}" font-size="${small?13:15}">${m/10}${small?'':T.m}</text>`} marks+=`<path d="M${X0-(big?10:5)} ${y}H${X0}" stroke="${LN}" stroke-width="${big?1.6:1}"/>`}
   const k=Math.atan2(ex,-ey), nx=Math.cos(k), ny=Math.sin(k), a=[cx+r*nx,cy+r*ny], b=[cx-r*nx,cy-r*ny];
   const mid=(r+ri)/2,n=Math.max(12,Math.round(now/70));let bars='';if(r-ri>5)for(let i=0;i<n;i++){const q=i/n*6.2832;bars+=`<circle cx="${f(cx+mid*Math.cos(q))}" cy="${f(cy+mid*Math.sin(q))}" r="${f(Math.min(2.4,(r-ri)*.14))}" fill="#9b5a35"/>`}
   const lab=say('tall',{x:(od/1000).toFixed(2)}), tw=lab.length*(small?6.6:7.6), lx=Math.min(X1-tw-4,Math.max(room0,cx-r)), ly=topY-10<16?topY+18:topY-10;
   rig.setAttribute('viewBox',`0 0 ${W} ${H}`); rig.style.fontFamily=css.getPropertyValue('--sans');
   rig.innerHTML=`<defs><linearGradient id="cb${x}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f2ee"/><stop offset=".5" stop-color="#cfccc4"/><stop offset="1" stop-color="#8f8c84"/></linearGradient><radialGradient id="ci${x}" cx=".62" cy=".44" r=".62"><stop offset="0" stop-color="#141617"/><stop offset=".7" stop-color="#3d4042"/><stop offset="1" stop-color="#7a807e"/></radialGradient><linearGradient id="cf${x}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset="1" stop-color="#c9c6be"/></linearGradient></defs>
-  ${grid}<path d="M${X0} ${g}H${X1}" stroke="${TX}" stroke-width="1.6"/><path d="M${X0} ${f(g-2500*s)}V${g}" stroke="${LN}" stroke-width="1.6"/>${marks}
+  ${grid}<path d="M${X0} ${g}H${X1}" stroke="${TX}" stroke-width="1.6"/><path d="M${X0} ${f(g-2700*s)}V${g}" stroke="${LN}" stroke-width="1.6"/>${marks}
   <ellipse cx="${f(cx+ex*.5)}" cy="${g+3}" rx="${f(r*.7+ex*.55)}" ry="${f(4+r*.04)}" fill="#000" opacity=".28"/>${worker(mx,g,s)}
   <path d="M${f(a[0])} ${f(a[1])}l${f(ex)} ${f(ey)}A${f(r)} ${f(r)} 0 0 0 ${f(b[0]+ex)} ${f(b[1]+ey)}L${f(b[0])} ${f(b[1])}Z" fill="url(#cb${x})"/>
   <circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="url(#cf${x})"/>${bars}<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(ri)}" fill="url(#ci${x})"/>
