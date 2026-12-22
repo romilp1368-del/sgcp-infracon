@@ -71,8 +71,8 @@ document.querySelectorAll('.L').forEach(setup);
 
 /* certificates open larger on the same page */
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
-  let d=document.getElementById('zoom'); if(!d){d=document.createElement('dialog');d.id='zoom';d.innerHTML='<button type="button"></button><img alt="">';document.body.append(d);d.addEventListener('click',v=>{if(v.target.tagName!=='IMG')d.close()})}
-  const m=d.querySelector('img'); m.src=a.href; m.alt=a.querySelector('img').alt; d.querySelector('button').textContent=a.closest('.L').dataset.l==='gu'?'બંધ કરો':'Close'; d.showModal(); d.scrollTop=0});
+  let d=document.getElementById('zoom'); if(!d){d=document.createElement('dialog');d.id='zoom';d.innerHTML='<button type="button"></button><div class="sheet" tabindex="-1"><img alt=""></div>';document.body.append(d);d.addEventListener('click',v=>{if(v.target.tagName!=='IMG')d.close()})}
+  const m=d.querySelector('img'); m.src=a.href; m.alt=a.querySelector('img').alt; d.querySelector('button').textContent=a.closest('.L').dataset.l==='gu'?'બંધ કરો':'Close'; d.showModal(); d.querySelector('.sheet').scrollTo(0,0)});
 
 /* ---------- preview only: #name shows one page, #gu-name shows it in Gujarati ---------- */
 if(!LIVE){
