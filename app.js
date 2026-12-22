@@ -2,17 +2,17 @@
 const LIVE=document.documentElement.hasAttribute('data-live'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, views=[];
 if(LIVE&&location.hash==='#locations')location.replace('locations.html');   // the locations used to be part of the quote page
 
-/* ---------- dark unless the visitor picks light; the choice is remembered on this device ---------- */
-const page=document.documentElement, isLight=()=>page.dataset.mode==='light', saved=()=>{try{return localStorage.getItem('mode')==='light'}catch{return isLight()}};
-function mode(l){
-  if(l)page.dataset.mode='light'; else delete page.dataset.mode;
-  const set=(n,v)=>{const m=document.querySelector(`meta[name=${n}]`); if(m)m.content=v}; set('color-scheme',l?'only light':'dark'); set('theme-color',l?'#ffffff':'#11202f');
-  for(const b of document.querySelectorAll('.mode')){b.title=l?b.dataset.dark:b.dataset.light; b.setAttribute('aria-label',b.title)}
+/* ---------- white unless the visitor picks dark; the choice is remembered on this device ---------- */
+const page=document.documentElement, isDark=()=>page.dataset.mode==='dark', saved=()=>{try{return localStorage.getItem('theme')==='dark'}catch{return isDark()}};
+function mode(d){
+  if(d)page.dataset.mode='dark'; else delete page.dataset.mode;
+  const set=(n,v)=>{const m=document.querySelector(`meta[name=${n}]`); if(m)m.content=v}; set('color-scheme',d?'dark':'only light'); set('theme-color',d?'#070708':'#ffffff');
+  for(const b of document.querySelectorAll('.mode')){b.title=d?b.dataset.light:b.dataset.dark; b.setAttribute('aria-label',b.title)}
   for(const v of views){v.ink(); v.draw()}
 }
-document.addEventListener('click',e=>{if(!e.target.closest('.mode'))return; const l=!isLight(); try{localStorage.setItem('mode',l?'light':'dark')}catch{}
-  if(!document.startViewTransition||calm)return mode(l); page.classList.add('swap'); document.startViewTransition(()=>mode(l)).finished.finally(()=>page.classList.remove('swap'))});
-addEventListener('pageshow',e=>{if(e.persisted&&saved()!==isLight())mode(saved())});   // the Back button can bring an old page back as it was
+document.addEventListener('click',e=>{if(!e.target.closest('.mode'))return; const d=!isDark(); try{localStorage.setItem('theme',d?'dark':'light')}catch{}
+  if(!document.startViewTransition||calm)return mode(d); page.classList.add('swap'); const v=document.startViewTransition(()=>mode(d)); v.ready.catch(()=>{}); v.finished.finally(()=>page.classList.remove('swap'))});
+addEventListener('pageshow',e=>{if(e.persisted&&saved()!==isDark())mode(saved())});   // the Back button can bring an old page back as it was
 
 /* ---------- one of these runs for each language on the page ---------- */
 function setup(root){
@@ -83,7 +83,7 @@ $('size').addEventListener('input',()=>{fit();upd()}); radios.forEach(r=>r.addEv
 let lastW=0; view.ro=new ResizeObserver(()=>{if(rig.clientWidth&&rig.clientWidth!==lastW){lastW=rig.clientWidth;draw()}}); view.ro.observe(rig); upd(true);
 if(!LIVE)$('ask').addEventListener('click',()=>view.put('sz',view.order));
 }
-document.querySelectorAll('.L').forEach(setup); mode(isLight());
+document.querySelectorAll('.L').forEach(setup); mode(isDark());
 
 /* certificates open larger on the same page */
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
@@ -101,7 +101,7 @@ if(!LIVE){
       v.root.querySelector('.lang').href='#'+(gu?slug:'gu-'+slug);
       v.root.querySelectorAll('.nav a').forEach(a=>{const h=a.getAttribute('href').slice(1); h===id||(h.endsWith('products')&&pg.querySelector('.prod'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
       scrollTo({top:0,behavior:'instant'}); v.draw()};
-    document.startViewTransition&&!calm&&!document.hidden?document.startViewTransition(go):go()};
+    document.startViewTransition&&!calm&&!document.hidden?document.startViewTransition(go).ready.catch(()=>{}):go()};
   const route=()=>{const id=location.hash.slice(1)||'home'; if(byId('pg-'+id)&&id!==shown)show(id)};
   addEventListener('hashchange',route);
   document.addEventListener('click',e=>{const a=e.target.closest('a'); if(!a)return; const h=a.getAttribute('href');
