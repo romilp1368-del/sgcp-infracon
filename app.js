@@ -26,7 +26,7 @@ if($('f')){
 /* size finder and order calculator, drawn to scale (all sizes in mm) */
 const rig=$('rig'); if(!rig)return;
 const Z=DATA.Z, f=n=>+n.toFixed(1), css=getComputedStyle(root), [Y,LN,GR,TX,BG]=['--gold','--edge','--grid','--onband','--band'].map(n=>css.getPropertyValue(n).trim());
-const cls=()=>root.querySelector('.cls :checked').value, row=()=>Z[$('size').value], wallOf=r=>cls()==='NP2'?r[1]:r[3], num=n=>n.toLocaleString('en-IN');
+const cls=()=>root.querySelector('.cls :checked').value, row=()=>Z[$('size').value], light=()=>cls()==='NP2', wallOf=r=>light()?r[1]:r[4], one=()=>light()?row()[3]:row()[6], num=n=>n.toLocaleString('en-IN');
 const heavy=kg=>kg>=1000?say('t',{x:kg>=1e5?num(Math.round(kg/1000)):kg>=1e4?f(kg/1000):(kg/1000).toFixed(2)}):say('kg',{x:Math.round(kg)});
 let now=1200,wall=120,raf=0;
 function worker(x,g,s){const p=(a,b)=>f(x+a*s)+' '+f(g-b*s);return `<g fill="${TX}"><path d="M${p(-150,0)}L${p(-128,830)}L${p(128,830)}L${p(150,0)}L${p(48,0)}L${p(0,640)}L${p(-48,0)}Z"/><path d="M${p(-222,800)}L${p(-196,1320)}Q${p(-186,1425)} ${p(-88,1435)}L${p(88,1435)}Q${p(186,1425)} ${p(196,1320)}L${p(222,800)}L${p(146,790)}L${p(128,1180)}L${p(128,790)}L${p(-128,790)}L${p(-128,1180)}L${p(-146,790)}Z"/><circle cx="${f(x)}" cy="${f(g-1540*s)}" r="${f(102*s)}"/></g><path d="M${p(-152,1572)}L${p(152,1572)}L${p(120,1598)}A${f(120*s)} ${f(108*s)} 0 0 0 ${p(-120,1598)}Z" fill="${Y}"/>`}
@@ -49,24 +49,30 @@ function draw(){
   <rect x="${f(lx-6)}" y="${f(ly-15)}" width="${f(tw+12)}" height="21" fill="${BG}" opacity=".82"/><text x="${f(lx)}" y="${f(ly)}" fill="${TX}" font-size="${small?13:15}" font-weight="600">${lab}</text>`;
 }
 view.draw=draw;
-const kgm=()=>{const d=row()[0],w=wallOf(row());return Math.PI/4*((d+2*w)**2-d*d)*2500/1e6}, size=()=>`${row()[0]} mm ${cls()}`;
+let want='NP3'; const radios=[...root.querySelectorAll('.cls input')], fit=()=>{const r=row(), has=c=>c==='NP2'?r[1]:r[4]; const c=has(want)?want:has('NP3')?'NP3':'NP2'; for(const q of radios){q.disabled=!has(q.value);q.checked=q.value===c}};   // only the classes made in this size can be chosen
+const size=()=>`${row()[0]} mm ${cls()}`;
 function order(){const len=+$('len').value.replace(/[^\d.]/g,'')||0, n=Math.ceil(len/DATA.LEN-1e-9);
-  $('c1').textContent=len?say(n===1?'one':'pipes',{n:num(n)}):''; $('c2').textContent=len?say('total',{x:heavy(n*DATA.LEN*kgm())}):'';
-  view.order=len?say('order',{size:size(),len:num(len),n:num(n)}):size();
+  if(light()){$('c1').textContent=len?num(len)+T.m:''; $('c2').textContent=len?say('confirm'):''; view.order=len?size()+', '+num(len)+T.m:size()}   // the length of an NP2 pipe is not on the size sheet
+  else{$('c1').textContent=len?say(n===1?'one':'pipes',{n:num(n)}):''; $('c2').textContent=len?say('total',{x:heavy(n*one())}):''; view.order=len?say('order',{size:size(),len:num(len),n:num(n)}):size()}
   if(LIVE)$('ask').href='contact.html?size='+encodeURIComponent(view.order)}
 function upd(jump){
-  const r=row(),d=r[0],w=wallOf(r),c=cls(),load=c==='NP2'?r[2]:c==='NP3'?r[4]:r[5];
+  const r=row(),d=r[0],w=wallOf(r),c=cls(),load=c==='NP2'?r[2]:c==='NP3'?r[5]:r[7]; $('w').textContent=say(c==='NP2'?'w1':'w2');
   $('mm').firstChild.data=d; $('size').setAttribute('aria-valuetext',d+' mm');
-  $('s1').textContent=w+' mm'; $('s2').textContent=heavy(kgm()); $('s3').textContent=load?load.toFixed(0)+' kN/m':say('over',{x:r[4].toFixed(0)+' kN/m'});
+  $('s1').textContent=w+' mm'; $('s2').textContent=heavy(one()); $('s3').textContent=load?load.toFixed(0)+' kN/m':say('over',{x:r[5].toFixed(0)+' kN/m'});
   $('ask').textContent=say('ask',{x:size()}); order();
   cancelAnimationFrame(raf); if(jump||calm||document.hidden){now=d;wall=w;return draw()}
   const d0=now,w0=wall,t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/320)),e=1-(1-k)**3;now=d0+(d-d0)*e;wall=w0+(w-w0)*e;draw();if(k<1)raf=requestAnimationFrame(step)})(t0);
 }
-$('size').addEventListener('input',()=>upd()); root.querySelectorAll('.cls input').forEach(r=>r.addEventListener('change',()=>upd())); $('len').addEventListener('input',order);
+$('size').addEventListener('input',()=>{fit();upd()}); radios.forEach(r=>r.addEventListener('change',()=>{want=r.value;upd()})); fit(); $('len').addEventListener('input',order);
 let lastW=0; view.ro=new ResizeObserver(()=>{if(rig.clientWidth&&rig.clientWidth!==lastW){lastW=rig.clientWidth;draw()}}); view.ro.observe(rig); upd(true);
 if(!LIVE)$('ask').addEventListener('click',()=>view.put('sz',view.order));
 }
 document.querySelectorAll('.L').forEach(setup);
+
+/* certificates open larger on the same page */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
+  let d=document.getElementById('zoom'); if(!d){d=document.createElement('dialog');d.id='zoom';d.innerHTML='<button type="button"></button><img alt="">';document.body.append(d);d.addEventListener('click',v=>{if(v.target.tagName!=='IMG')d.close()})}
+  const m=d.querySelector('img'); m.src=a.href; m.alt=a.querySelector('img').alt; d.querySelector('button').textContent=a.closest('.L').dataset.l==='gu'?'બંધ કરો':'Close'; d.showModal(); d.scrollTop=0});
 
 /* ---------- preview only: #name shows one page, #gu-name shows it in Gujarati ---------- */
 if(!LIVE){
