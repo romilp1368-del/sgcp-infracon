@@ -69,7 +69,8 @@ document.querySelectorAll('.L').forEach(setup);
 
 /* ---------- preview only: #name shows one page, #gu-name shows it in Gujarati ---------- */
 if(!LIVE){
-  const first=document.title, byId=i=>document.getElementById(i); let shown='home';
+  const first=document.title, byId=i=>document.getElementById(i); let shown='home', aim='';
+  const land=how=>{const e=aim&&byId(aim); aim=''; e?e.scrollIntoView({behavior:how}):scrollTo({top:0,behavior:how})};
   const show=id=>{const go=()=>{
       const gu=id.startsWith('gu-'), slug=gu?id.slice(3):id; shown=id;
       for(const v of views){v.root.hidden=v.gu!==gu; v.menu(false)}
@@ -77,15 +78,15 @@ if(!LIVE){
       document.documentElement.lang=gu?'gu':'en-IN'; document.title=slug==='home'?first:pg.dataset.t+(gu?', શ્રી ગાયત્રી':', Shree Gayatri');
       v.root.querySelector('.lang').href='#'+(gu?slug:'gu-'+slug);
       v.root.querySelectorAll('.nav a').forEach(a=>{const h=a.getAttribute('href').slice(1); h===id||(h.endsWith('products')&&pg.querySelector('.prod'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-      scrollTo({top:0,behavior:'instant'}); v.draw()};
+      land('instant'); v.draw()};
     document.startViewTransition&&!calm&&!document.hidden?document.startViewTransition(go):go()};
   const route=()=>{const id=location.hash.slice(1)||'home'; if(byId('pg-'+id)&&id!==shown)show(id)};
   addEventListener('hashchange',route);
   document.addEventListener('click',e=>{const a=e.target.closest('a'); if(!a)return; const h=a.getAttribute('href');
     if(h.endsWith('.pdf')){e.preventDefault(); save(h,a); return}
-    if(h[0]!=='#'||!byId('pg-'+h.slice(1)))return; const id=h.slice(1);
+    if(h[0]!=='#'||!byId('pg-'+h.slice(1)))return; const id=h.slice(1); aim=a.dataset.at||'';
     if(a.dataset.p)views.find(v=>v.root.contains(a)).put('pr',a.dataset.p);
-    if(id===shown){e.preventDefault();views.forEach(v=>v.menu(false));scrollTo({top:0,behavior:calm?'auto':'smooth'})}});
+    if(id===shown){e.preventDefault();views.forEach(v=>v.menu(false));land(calm?'auto':'smooth')}});
   const save=async(h,a)=>{const word=a.textContent, d=await window.claude?.use?.('downloads').catch(()=>null);
     if(d)try{await d.save({filename:h,data:await (await fetch(h)).blob()});return}catch(e){if(e?.code==='declined'||/declin|cancel/i.test(e?.message||''))return}
     a.textContent='The download works on the live site'; setTimeout(()=>a.textContent=word,3500)};
