@@ -2,6 +2,18 @@
 const LIVE=document.documentElement.hasAttribute('data-live'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, views=[];
 if(LIVE&&location.hash==='#locations')location.replace('locations.html');   // the locations used to be part of the quote page
 
+/* ---------- dark unless the visitor picks light; the choice is remembered on this device ---------- */
+const page=document.documentElement, isLight=()=>page.dataset.mode==='light', saved=()=>{try{return localStorage.getItem('mode')==='light'}catch{return isLight()}};
+function mode(l){
+  if(l)page.dataset.mode='light'; else delete page.dataset.mode;
+  const set=(n,v)=>{const m=document.querySelector(`meta[name=${n}]`); if(m)m.content=v}; set('color-scheme',l?'only light':'dark'); set('theme-color',l?'#ffffff':'#11202f');
+  for(const b of document.querySelectorAll('.mode')){b.title=l?b.dataset.dark:b.dataset.light; b.setAttribute('aria-label',b.title)}
+  for(const v of views){v.ink(); v.draw()}
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.mode'))return; const l=!isLight(); try{localStorage.setItem('mode',l?'light':'dark')}catch{}
+  if(!document.startViewTransition||calm)return mode(l); page.classList.add('swap'); document.startViewTransition(()=>mode(l)).finished.finally(()=>page.classList.remove('swap'))});
+addEventListener('pageshow',e=>{if(e.persisted&&saved()!==isLight())mode(saved())});   // the Back button can bring an old page back as it was
+
 /* ---------- one of these runs for each language on the page ---------- */
 function setup(root){
 const gu=root.dataset.l==='gu', x=gu?'-gu':'', $=i=>document.getElementById(i+x), T=DATA.T[root.dataset.l], say=(k,o={})=>T[k].replace(/\{(\w+)\}/g,(_,n)=>o[n]);
@@ -9,7 +21,7 @@ const gu=root.dataset.l==='gu', x=gu?'-gu':'', $=i=>document.getElementById(i+x)
 /* phone menu */
 const bar=$('top'), menu=on=>{bar.classList.toggle('open',on);$('burger').setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''};
 $('burger').onclick=()=>menu(!bar.classList.contains('open')); addEventListener('keydown',e=>e.key==='Escape'&&bar.classList.contains('open')&&menu(false));
-const view={root,gu,menu,draw(){},pick(){}}; views.push(view);
+const view={root,gu,menu,draw(){},ink(){}}; views.push(view);
 
 /* quote request: writes the message, the visitor presses send */
 if($('f')){
@@ -25,7 +37,7 @@ if($('f')){
 
 /* size finder and order calculator, drawn to scale (all sizes in mm) */
 const rig=$('rig'); if(!rig)return; const pic=$('pic'), c=pic.getContext('2d'), man=new Image(); man.onload=()=>draw(); man.src=pic.dataset.man;
-const Z=DATA.Z, f=n=>+n.toFixed(1), css=getComputedStyle(root), [Y,LN,GR,TX,BG]=['--gold','--edge','--grid','--onband','--band'].map(n=>css.getPropertyValue(n).trim());
+const Z=DATA.Z, f=n=>+n.toFixed(1); let Y,LN,GR,TX,BG,type; view.ink=()=>{const q=getComputedStyle(rig); [Y,LN,GR,TX,BG,type]=['--gold','--edge','--grid','--strong','--band','--sans'].map(n=>q.getPropertyValue(n).trim())}; view.ink();
 const cls=()=>root.querySelector('.cls :checked').value, row=()=>Z[$('size').value], light=()=>cls()==='NP2', wallOf=r=>light()?r[1]:r[4], one=()=>light()?row()[3]:row()[6], long=()=>light()?row()[8]:DATA.LEN, num=n=>n.toLocaleString('en-IN');
 const heavy=kg=>kg>=1000?say('t',{x:kg>=1e5?num(Math.round(kg/1000)):kg>=1e4?f(kg/1000):(kg/1000).toFixed(2)}):say('kg',{x:Math.round(kg)});
 let now=1200,wall=120,raf=0;
@@ -50,7 +62,7 @@ function draw(){
   c.setLineDash([5,4]); line(X0,topY,cx,topY,Y,1.5); c.setLineDash([]); disc(X0,topY,5,Y);
   const lab=say('tall',{x:(od/1000).toFixed(2)}), tw=lab.length*(small?6.6:7.6), lx=Math.min(X1-tw-4,Math.max(room0,cx-r)), ly=topY-10<16?topY+18:topY-10;
   c.fillStyle=BG; c.globalAlpha=.82; c.fillRect(lx-6,ly-15,tw+12,21); c.globalAlpha=1;
-  rig.setAttribute('viewBox',`0 0 ${W} ${H}`); rig.style.fontFamily=css.getPropertyValue('--sans');
+  rig.setAttribute('viewBox',`0 0 ${W} ${H}`); rig.style.fontFamily=type;
   rig.innerHTML=marks+`<text x="${f(lx)}" y="${f(ly)}" fill="${TX}" font-size="${small?13:15}" font-weight="600">${lab}</text>`;
 }
 view.draw=draw;
@@ -71,7 +83,7 @@ $('size').addEventListener('input',()=>{fit();upd()}); radios.forEach(r=>r.addEv
 let lastW=0; view.ro=new ResizeObserver(()=>{if(rig.clientWidth&&rig.clientWidth!==lastW){lastW=rig.clientWidth;draw()}}); view.ro.observe(rig); upd(true);
 if(!LIVE)$('ask').addEventListener('click',()=>view.put('sz',view.order));
 }
-document.querySelectorAll('.L').forEach(setup);
+document.querySelectorAll('.L').forEach(setup); mode(isLight());
 
 /* certificates open larger on the same page */
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
