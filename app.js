@@ -75,14 +75,14 @@ function draw(){
 }
 view.draw=draw;
 let want='NP3'; const radios=[...root.querySelectorAll('.cls input')], fit=()=>{const r=row(), has=c=>c==='NP2'?r[1]:r[4]; const c=has(want)?want:has('NP3')?'NP3':'NP2'; for(const q of radios){q.disabled=!has(q.value);q.checked=q.value===c}};   // only the classes made in this size can be chosen
-const size=()=>`${row()[0]} mm ${cls()}`;
+const size=()=>`${row()[0]} mm ${cls()}`, special=()=>DATA.SO.includes(row()[0]);   // special: made to special order only, so the weight is worked out, not weighed
 function order(){const len=+$('len').value.replace(/[^\d.]/g,'')||0, l=long(), n=Math.ceil(len/l-1e-9);
-  $('c1').textContent=len?say(n===1?'one':'pipes',{n:num(n),l}):''; $('c2').textContent=len?say('total',{x:heavy(n*one())}):''; view.order=len?say('order',{size:size(),len:num(len),n:num(n)}):size()
+  $('c1').textContent=len?say(n===1?'one':'pipes',{n:num(n),l}):''; $('c2').textContent=len?say('total',{x:heavy(n*one())}):''; const what=size()+(special()?', '+T.sow:''); view.order=len?say('order',{size:what,len:num(len),n:num(n)}):what
   if(LIVE)$('ask').href='contact.html?size='+encodeURIComponent(view.order)}
 function upd(jump){
   const r=row(),d=r[0],w=wallOf(r),c=cls(),load=c==='NP2'?r[2]:c==='NP3'?r[5]:r[7]; $('w').textContent=say('w2',{l:long()});
-  $('mm').firstChild.data=d; $('size').setAttribute('aria-valuetext',d+' mm');
-  $('s1').textContent=w+' mm'; $('s2').textContent=heavy(one()); $('s3').textContent=load?load.toFixed(0)+' kN/m':say('over',{x:r[5].toFixed(0)+' kN/m'});
+  $('mm').firstChild.data=d; $('size').setAttribute('aria-valuetext',d+' mm'+(special()?', '+T.so:'')); $('so').hidden=!special();
+  $('s1').textContent=w+' mm'; $('s2').textContent=special()?say('about',{x:heavy(one())}):heavy(one()); $('s3').textContent=load?load.toFixed(0)+' kN/m':say('over',{x:r[5].toFixed(0)+' kN/m'});
   $('ask').textContent=say('ask',{x:size()}); order();
   cancelAnimationFrame(raf); if(jump||calm||document.hidden){now=d;wall=w;return draw()}
   const d0=now,w0=wall,t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/320)),e=1-(1-k)**3;now=d0+(d-d0)*e;wall=w0+(w-w0)*e;draw();if(k<1)raf=requestAnimationFrame(step)})(t0);
