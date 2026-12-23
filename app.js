@@ -50,14 +50,14 @@ const cls=()=>root.querySelector('.cls :checked').value, row=()=>Z[$('size').val
 const heavy=kg=>kg>=1000?say('t',{x:kg>=1e5?num(Math.round(kg/1000)):kg>=1e4?f(kg/1000):(kg/1000).toFixed(2)}):say('kg',{x:Math.round(kg)});
 let now=1200,wall=120,raf=0;
 function draw(){
-  const W=rig.clientWidth; if(!W)return; const small=W<560, s=Math.min(.182,(W-(small?70:150))/3790), g=Math.round(2760*s+14), H=g+22, X0=small?46:64, X1=W-1;
+  const W=rig.clientWidth; if(!W)return; const small=W<560, s=Math.min(.182,(W-(small?70:150))/4030), g=Math.round(3040*s+14), H=g+22, X0=small?46:64, X1=W-1;
   const od=now+2*wall, r=od/2*s, ri=now/2*s, mx=X0+(small?40:66)+96*s, ex0=Math.min(r*.62+26,150), room0=mx+260*s+16, cx=Math.max(room0+r,(room0+X1-ex0)/2+(small?0:10)), cy=g-r, topY=g-od*s, ex=Math.max(10,Math.min(ex0,X1-cx-r-3)), ey=-ex*.06;
   const px=Math.min(3,window.devicePixelRatio||1); if(pic.width!==Math.round(W*px)||pic.height!==Math.round(H*px)){pic.width=Math.round(W*px);pic.height=Math.round(H*px)}
   c.setTransform(px,0,0,px,0,0); c.clearRect(0,0,W,H);
   const line=(x0,y0,x1,y1,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}, disc=(a,b,q,col)=>{c.fillStyle=col;c.beginPath();c.arc(a,b,q,0,7);c.fill()}, blend=(gr,st)=>{st.forEach(([o,k])=>gr.addColorStop(o,k));return gr};
   // height chart
-  let marks=''; for(let m=0;m<=27;m++){const y=g-m*100*s, big=m%5===0; if(big){line(X0,y,X1,y,GR,1); marks+=`<text x="${X0-14}" y="${f(y+5)}" text-anchor="end" fill="${TX}" font-size="${small?13:15}">${m/10}${small?'':T.m}</text>`} line(X0-(big?10:5),y,X0,y,LN,big?1.6:1)}
-  line(X0,g,X1,g,TX,1.6); line(X0,g-2700*s,X0,g,LN,1.6);
+  let marks=''; for(let m=0;m<=30;m++){const y=g-m*100*s, big=m%5===0; if(big){line(X0,y,X1,y,GR,1); marks+=`<text x="${X0-14}" y="${f(y+5)}" text-anchor="end" fill="${TX}" font-size="${small?13:15}">${m/10}${small?'':T.m}</text>`} line(X0-(big?10:5),y,X0,y,LN,big?1.6:1)}
+  line(X0,g,X1,g,TX,1.6); line(X0,g-3000*s,X0,g,LN,1.6);
   // shadow, worker, pipe
   c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(cx+ex*.5,g+3,r*.7+ex*.55,4+r*.04,0,0,7); c.fill(); c.beginPath(); c.ellipse(mx,g+2,250*s,4,0,0,7); c.fill();
   if(man.complete&&man.naturalWidth)c.drawImage(man,mx-300*s,g-1704*s,600*s,1704*s);
