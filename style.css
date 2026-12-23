@@ -146,9 +146,9 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;margin-bottom:8px}
 th,td{text-align:left;padding:11px 18px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
 thead th{font-weight:550;color:var(--soft);font-size:15px;border-bottom:1px solid var(--ink)}tbody th{font-weight:600;white-space:nowrap}
 .kv th{width:34%;font-weight:450;color:var(--soft);white-space:normal}
-.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px clamp(20px,2.4vw,40px)}
-.years dt{font:400 clamp(44px,4.4vw,64px)/1 var(--serif);letter-spacing:-.035em;font-variant-numeric:lining-nums;color:var(--strong);padding-bottom:14px;border-bottom:2px solid var(--gold);margin-bottom:14px}.years dd{color:var(--soft);max-width:30ch}
-@media(max-width:1000px){.years{grid-template-columns:repeat(2,minmax(0,1fr))}.years>:last-child:nth-child(odd){grid-column:1/-1}}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px clamp(32px,5vw,88px)}
+.years dt{font:400 clamp(44px,4.4vw,64px)/1 var(--serif);letter-spacing:-.035em;font-variant-numeric:lining-nums;color:var(--strong);padding-bottom:14px;border-bottom:2px solid var(--gold);margin-bottom:14px}.years dd{color:var(--soft);max-width:40ch}
+@media(max-width:1000px){.years{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}.years>:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:640px){.years{grid-template-columns:minmax(0,1fr);gap:26px}.years>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:start;padding-top:18px;border-top:2px solid var(--gold)}.years dt{font-size:38px;padding:2px 0 0;margin:0;border:0}}
 .found{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,7vw,120px);align-items:center}.found .pic{aspect-ratio:6/7}
 blockquote{font:400 clamp(26px,3vw,44px)/1.24 var(--serif);letter-spacing:-.016em;color:var(--strong);text-wrap:pretty}
 .found.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.found.flip .pic{order:2}.who2{margin-top:30px;border-top:1px solid var(--line)}.who2>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}.who2 dt{color:var(--soft)}.who2 a{text-decoration:none}.found h2+.lead{margin-top:18px}@media(max-width:760px){.found.flip{grid-template-columns:minmax(0,1fr)}.found.flip .pic{order:0}}
